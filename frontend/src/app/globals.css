@@ -1,26 +1,116 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ===== 갈지도 디자인 시스템 ===== */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Primary - 민트/청록 계열 (지도 + 신선함) */
+  --color-primary-50: #eefbf4;
+  --color-primary-100: #d6f5e3;
+  --color-primary-200: #b0eacc;
+  --color-primary-300: #7cdaaf;
+  --color-primary-400: #45c38d;
+  --color-primary-500: #22a872;
+  --color-primary-600: #15875b;
+  --color-primary-700: #116c4b;
+  --color-primary-800: #10563d;
+  --color-primary-900: #0e4733;
+
+  /* Accent - 코랄/오렌지 (맛집 + 따뜻함) */
+  --color-accent-50: #fff5f0;
+  --color-accent-100: #ffe8db;
+  --color-accent-200: #ffcdb5;
+  --color-accent-300: #ffaa85;
+  --color-accent-400: #ff7d4d;
+  --color-accent-500: #ff5722;
+  --color-accent-600: #e84311;
+  --color-accent-700: #c2340d;
+  --color-accent-800: #9a2c12;
+  --color-accent-900: #7e2812;
+
+  /* Neutral */
+  --color-gray-50: #f8fafc;
+  --color-gray-100: #f1f5f9;
+  --color-gray-200: #e2e8f0;
+  --color-gray-300: #cbd5e1;
+  --color-gray-400: #94a3b8;
+  --color-gray-500: #64748b;
+  --color-gray-600: #475569;
+  --color-gray-700: #334155;
+  --color-gray-800: #1e293b;
+  --color-gray-900: #0f172a;
+
+  /* Font */
+  --font-sans: var(--font-pretendard), 'Pretendard', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+
+  /* Radius */
+  --radius-pill: 9999px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ===== Base Styles ===== */
+body {
+  background: var(--color-gray-50);
+  color: var(--color-gray-800);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Animations ===== */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 168, 114, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(34, 168, 114, 0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+.animate-fade-in-delay-1 {
+  animation: fade-in 0.6s ease-out 0.15s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-delay-2 {
+  animation: fade-in 0.6s ease-out 0.3s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-delay-3 {
+  animation: fade-in 0.6s ease-out 0.45s forwards;
+  opacity: 0;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
 }

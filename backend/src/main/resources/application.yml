@@ -20,8 +20,6 @@ spring:
     properties:
       hibernate:
         format_sql: true
-        dialect: org.hibernate.spatial.dialect.postgis.PostgisPG10Dialect
-    database-platform: org.hibernate.spatial.dialect.postgis.PostgisPG10Dialect
 
 # OpenAI API
 openai:
