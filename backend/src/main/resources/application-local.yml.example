@@ -1,0 +1,9 @@
+# 로컬 개발용 설정 예제
+# 이 파일을 application-local.yml로 복사 후 실제 키를 입력하세요
+# cp application-local.yml.example application-local.yml
+
+kakao:
+  rest-api-key: YOUR_KAKAO_REST_API_KEY
+
+openai:
+  api-key: YOUR_OPENAI_API_KEY

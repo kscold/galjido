@@ -1,0 +1,69 @@
+# =====================
+# 루트 공통
+# =====================
+
+# IDE
+.idea/
+*.iml
+*.iws
+.vscode/
+*.swp
+*.swo
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+._*
+
+# Environment
+.env
+.env.local
+.env.*.local
+*.env
+
+# Logs
+*.log
+
+# =====================
+# Frontend (Next.js)
+# =====================
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.env*.local
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/.pnp/
+frontend/.pnp.js
+frontend/coverage/
+frontend/.turbo/
+frontend/.vercel/
+
+# =====================
+# Backend (Spring Boot / Gradle)
+# =====================
+backend/build/
+backend/.gradle/
+backend/bin/
+backend/out/
+
+# Gradle wrapper jar은 커밋
+!backend/gradle/wrapper/gradle-wrapper.jar
+!backend/gradlew
+!backend/gradlew.bat
+
+# Spring Boot 로컬/시크릿 설정
+backend/src/main/resources/application-local.yml
+backend/src/main/resources/application-secret.yml
+
+# Java compiled
+*.class
+*.jar
+!backend/gradle/wrapper/*.jar
+
+# Heap dumps
+*.hprof
