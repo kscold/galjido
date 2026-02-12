@@ -2,29 +2,41 @@
 
 /* ===== 갈지도 디자인 시스템 ===== */
 @theme inline {
-  /* Primary - 민트/청록 계열 (지도 + 신선함) */
-  --color-primary-50: #eefbf4;
-  --color-primary-100: #d6f5e3;
-  --color-primary-200: #b0eacc;
-  --color-primary-300: #7cdaaf;
-  --color-primary-400: #45c38d;
-  --color-primary-500: #22a872;
-  --color-primary-600: #15875b;
-  --color-primary-700: #116c4b;
-  --color-primary-800: #10563d;
-  --color-primary-900: #0e4733;
+  /* Primary - 민트/에메랄드 (지도 핀 + 여행의 신선함) */
+  --color-primary-50: #ecfdf5;
+  --color-primary-100: #d1fae5;
+  --color-primary-200: #a7f3d0;
+  --color-primary-300: #6ee7b7;
+  --color-primary-400: #34d399;
+  --color-primary-500: #10b981;
+  --color-primary-600: #059669;
+  --color-primary-700: #047857;
+  --color-primary-800: #065f46;
+  --color-primary-900: #064e3b;
 
-  /* Accent - 코랄/오렌지 (맛집 + 따뜻함) */
-  --color-accent-50: #fff5f0;
-  --color-accent-100: #ffe8db;
-  --color-accent-200: #ffcdb5;
-  --color-accent-300: #ffaa85;
-  --color-accent-400: #ff7d4d;
-  --color-accent-500: #ff5722;
-  --color-accent-600: #e84311;
-  --color-accent-700: #c2340d;
-  --color-accent-800: #9a2c12;
-  --color-accent-900: #7e2812;
+  /* Accent - 따뜻한 오렌지 (맛집 + 식욕 + 활력) */
+  --color-accent-50: #fff7ed;
+  --color-accent-100: #ffedd5;
+  --color-accent-200: #fed7aa;
+  --color-accent-300: #fdba74;
+  --color-accent-400: #fb923c;
+  --color-accent-500: #f97316;
+  --color-accent-600: #ea580c;
+  --color-accent-700: #c2410c;
+  --color-accent-800: #9a3412;
+  --color-accent-900: #7c2d12;
+
+  /* Secondary - 부드러운 퍼플 (AI + 추천) */
+  --color-secondary-50: #faf5ff;
+  --color-secondary-100: #f3e8ff;
+  --color-secondary-200: #e9d5ff;
+  --color-secondary-300: #d8b4fe;
+  --color-secondary-400: #c084fc;
+  --color-secondary-500: #a855f7;
+  --color-secondary-600: #9333ea;
+  --color-secondary-700: #7e22ce;
+  --color-secondary-800: #6b21a8;
+  --color-secondary-900: #581c87;
 
   /* Neutral */
   --color-gray-50: #f8fafc;

@@ -61,13 +61,59 @@ domain/{도메인명}/
 └── dto/           # Request/Response DTO
 ```
 
+### 클린 코드 원칙
+
+#### 1. 단일 책임 원칙 (SRP)
+- 각 클래스/메서드는 하나의 명확한 책임만 가짐
+- Service: 비즈니스 로직만 처리
+- Controller: HTTP 요청/응답 변환만 처리
+- Repository: 데이터 접근만 처리
+
+#### 2. 의존성 주입 (DI)
+- 생성자 주입 사용 (필드 주입 금지)
+- 인터페이스 의존으로 결합도 낮춤
+```java
+public class VisitService {
+    private final VisitRepository visitRepository;
+    private final OpenAiService openAiService;
+
+    public VisitService(VisitRepository visitRepository, OpenAiService openAiService) {
+        this.visitRepository = visitRepository;
+        this.openAiService = openAiService;
+    }
+}
+```
+
+#### 3. 메서드 분리 및 재사용
+- 복잡한 로직은 private 헬퍼 메서드로 분리
+- 공통 로직은 재사용 가능하도록 추출
+```java
+// Bad
+public void processPhoto(...) {
+    // 100줄의 복잡한 로직
+}
+
+// Good
+public void processPhoto(...) {
+    Map<String, String> address = getAddress(lat, lng);
+    Map<String, Object> analysis = analyzePhoto(url);
+    Visit visit = createVisit(user, address, analysis);
+}
+```
+
+#### 4. 명확한 네이밍
+- 메서드명: 동사로 시작, 기능 명확히 표현
+- 변수명: 의미 있는 이름 사용
+- 클래스명: 명사, 역할 명확히 표현
+
 ### 코드 컨벤션
 - **Lombok 사용 안함** (Java 25 호환 이슈) → 직접 생성자/getter 작성 또는 Java Record 활용
-- **DTO**: Request/Response 분리, Java Record 사용 권장
+- **DTO**: Request/Response 분리, Java Record 사용 (불변성 보장)
 - **Entity**: `@Entity` + `@Table` 명시, ID는 `@GeneratedValue(strategy = GenerationType.IDENTITY)`
 - **API 응답**: 일관된 JSON 구조 (`{ "status": 200, "data": {...}, "message": "..." }`)
 - **예외 처리**: `@RestControllerAdvice`로 글로벌 핸들링
 - **서비스**: `@Service` + `@Transactional` 기본 적용
+- **트랜잭션**: 조회는 `readOnly = true`, 수정은 `@Transactional`
 
 ### 외부 서비스 연동 (infra/)
 외부 API 호출은 `infra/` 패키지에서 처리. 도메인 레이어에서는 인터페이스로만 의존.
@@ -76,17 +122,45 @@ domain/{도메인명}/
 
 ## 프론트엔드 아키텍처 패턴
 
-### Next.js App Router
-- 페이지: `src/app/` 디렉토리
-- 컴포넌트: `src/components/` (공통 UI 컴포넌트)
-- API 클라이언트: `src/lib/api.ts` (백엔드 통신)
-- 타입: `src/types/` (공유 타입 정의)
+### 클린 아키텍처 구조
+```
+src/
+├── app/              # Next.js App Router 페이지
+├── components/       # 공통 UI 컴포넌트
+│   ├── common/       # Header, Footer 등
+│   └── landing/      # 랜딩 페이지 섹션
+├── features/         # 기능별 모듈 (도메인)
+│   ├── upload/       # 사진 업로드
+│   ├── map/          # 지도
+│   └── recommend/    # AI 추천
+├── lib/              # 라이브러리
+│   └── api/          # API 클라이언트
+├── hooks/            # 커스텀 훅
+├── types/            # TypeScript 타입 정의
+└── services/         # 비즈니스 로직 (선택)
+```
+
+### 레이어 분리
+1. **Presentation Layer** (`components/`, `app/`)
+   - UI 렌더링만 담당
+   - 비즈니스 로직 없음
+
+2. **Business Logic Layer** (`hooks/`, `services/`)
+   - 상태 관리 (useVisits, useRecommend)
+   - 데이터 변환 로직
+
+3. **Data Layer** (`lib/api/`)
+   - API 통신
+   - HTTP 요청/응답 처리
 
 ### 코드 컨벤션
-- TypeScript strict mode
-- Tailwind CSS로 스타일링 (인라인 클래스)
-- 서버 컴포넌트 기본, 클라이언트 컴포넌트는 `"use client"` 명시
-- fetch 또는 axios로 백엔드 API 호출 (`http://localhost:8080/api/...`)
+- **TypeScript strict mode**: 타입 안정성 최대화
+- **Tailwind CSS**: 유틸리티 우선 스타일링
+- **서버/클라이언트 컴포넌트 분리**:
+  - 서버 컴포넌트 기본
+  - 상태/이벤트 필요 시 `"use client"`
+- **커스텀 훅 활용**: 로직 재사용
+- **API 클라이언트 레이어**: axios 기반 통일된 HTTP 통신
 
 ## 데이터베이스 설계 (PostgreSQL + PostGIS)
 

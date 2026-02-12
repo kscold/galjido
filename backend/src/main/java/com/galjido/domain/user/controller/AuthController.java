@@ -6,11 +6,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import com.galjido.domain.user.dto.LoginRequest;
-import com.galjido.domain.user.dto.RegisterRequest;
-import com.galjido.domain.user.dto.UserResponse;
+import com.galjido.domain.user.dto.UserDto;
 import com.galjido.domain.user.service.UserService;
-import com.galjido.global.error.ApiResponse;
+import com.galjido.global.util.ApiResponse;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -23,14 +21,15 @@ public class AuthController {
 	}
 
 	@PostMapping("/register")
-	public ResponseEntity<ApiResponse<UserResponse>> register(@Valid @RequestBody RegisterRequest request) {
-		UserResponse response = userService.register(request);
+	public ResponseEntity<ApiResponse<UserDto.UserResponse>> register(
+			@Valid @RequestBody UserDto.RegisterRequest request) {
+		UserDto.UserResponse response = userService.register(request);
 		return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.created(response));
 	}
 
 	@PostMapping("/login")
-	public ResponseEntity<ApiResponse<UserResponse>> login(@Valid @RequestBody LoginRequest request) {
-		UserResponse response = userService.login(request);
+	public ResponseEntity<ApiResponse<UserDto.UserResponse>> login(@Valid @RequestBody UserDto.LoginRequest request) {
+		UserDto.UserResponse response = userService.login(request);
 		return ResponseEntity.ok(ApiResponse.ok(response));
 	}
 }

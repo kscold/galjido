@@ -1,28 +1,30 @@
 package com.galjido.global.error;
 
+import java.util.Map;
+
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-	@ExceptionHandler(BusinessException.class)
-	public ResponseEntity<ApiResponse<Void>> handleBusiness(BusinessException e) {
-		return ResponseEntity.status(e.getStatus()).body(ApiResponse.error(e.getStatus(), e.getMessage()));
+	@ExceptionHandler(IllegalArgumentException.class)
+	public ResponseEntity<Map<String, Object>> handleIllegalArgument(IllegalArgumentException e) {
+		return ResponseEntity.badRequest()
+				.body(Map.of("status", HttpStatus.BAD_REQUEST.value(), "message", e.getMessage()));
 	}
 
-	@ExceptionHandler(MethodArgumentNotValidException.class)
-	public ResponseEntity<ApiResponse<Void>> handleValidation(MethodArgumentNotValidException e) {
-		String message = e.getBindingResult().getFieldErrors().stream()
-				.map(fe -> fe.getField() + ": " + fe.getDefaultMessage()).reduce((a, b) -> a + ", " + b)
-				.orElse("Validation failed");
-		return ResponseEntity.badRequest().body(ApiResponse.error(400, message));
+	@ExceptionHandler(IllegalStateException.class)
+	public ResponseEntity<Map<String, Object>> handleIllegalState(IllegalStateException e) {
+		return ResponseEntity.status(HttpStatus.CONFLICT)
+				.body(Map.of("status", HttpStatus.CONFLICT.value(), "message", e.getMessage()));
 	}
 
 	@ExceptionHandler(Exception.class)
-	public ResponseEntity<ApiResponse<Void>> handleGeneral(Exception e) {
-		return ResponseEntity.internalServerError().body(ApiResponse.error(500, "서버 내부 오류: " + e.getMessage()));
+	public ResponseEntity<Map<String, Object>> handleGenericException(Exception e) {
+		return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of("status",
+				HttpStatus.INTERNAL_SERVER_ERROR.value(), "message", "서버 내부 오류가 발생했습니다.", "detail", e.getMessage()));
 	}
 }
