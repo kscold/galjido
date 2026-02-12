@@ -67,3 +67,5 @@ backend/src/main/resources/application-secret.yml
 
 # Heap dumps
 *.hprof
+
+.serena
