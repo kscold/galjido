@@ -14,6 +14,7 @@ import com.galjido.domain.user.repository.UserRepository;
 import com.galjido.domain.visit.dto.VisitDto;
 import com.galjido.domain.visit.entity.Visit;
 import com.galjido.domain.visit.repository.VisitRepository;
+import com.galjido.domain.taste.service.TasteProfileService;
 import com.galjido.infra.kakaomap.KakaoMapService;
 import com.galjido.infra.openai.OpenAiService;
 
@@ -25,14 +26,16 @@ public class VisitService {
 	private final UserRepository userRepository;
 	private final OpenAiService openAiService;
 	private final KakaoMapService kakaoMapService;
+	private final TasteProfileService tasteProfileService;
 	private final ObjectMapper objectMapper;
 
 	public VisitService(VisitRepository visitRepository, UserRepository userRepository, OpenAiService openAiService,
-			KakaoMapService kakaoMapService, ObjectMapper objectMapper) {
+			KakaoMapService kakaoMapService, TasteProfileService tasteProfileService, ObjectMapper objectMapper) {
 		this.visitRepository = visitRepository;
 		this.userRepository = userRepository;
 		this.openAiService = openAiService;
 		this.kakaoMapService = kakaoMapService;
+		this.tasteProfileService = tasteProfileService;
 		this.objectMapper = objectMapper;
 	}
 
@@ -58,6 +61,16 @@ public class VisitService {
 
 			} catch (Exception e) {
 				failedPhotos.add(new VisitDto.FailedPhoto("photo_" + i, e.getMessage()));
+			}
+		}
+
+		// 방문 기록이 추가되었으면 취향 프로필 자동 갱신
+		if (!successVisits.isEmpty()) {
+			try {
+				tasteProfileService.updateTasteProfile(userId);
+			} catch (Exception e) {
+				// 취향 프로필 갱신 실패 시 로그만 남기고 계속 진행 (핵심 기능 아님)
+				System.err.println("취향 프로필 갱신 실패: " + e.getMessage());
 			}
 		}
 

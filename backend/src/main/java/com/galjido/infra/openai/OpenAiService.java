@@ -16,7 +16,8 @@ import okhttp3.*;
 @Service
 public class OpenAiService {
 
-	private static final String API_URL = "https://api.openai.com/v1/chat/completions";
+	private static final String CHAT_API_URL = "https://api.openai.com/v1/chat/completions";
+	private static final String IMAGE_API_URL = "https://api.openai.com/v1/images/generations";
 	private static final MediaType JSON = MediaType.get("application/json");
 
 	private final OkHttpClient client;
@@ -138,10 +139,52 @@ public class OpenAiService {
 		return callApi(requestBody);
 	}
 
+	/**
+	 * DALL-E: 공유 카드 이미지 생성
+	 */
+	public String generateShareCardImage(String userName, int visitCount, List<String> topPlaces) throws IOException {
+		String prompt = String.format("""
+				"갈지도" 앱의 공유 카드 이미지를 만들어줘. 다음 정보를 포함해:
+				- 사용자명: %s
+				- 방문 횟수: %d곳
+				- 상위 5개 장소: %s
+
+				한국 맛집 앱 느낌으로, 모던하고 깔끔한 디자인으로 만들어줘.
+				배경은 그라데이션, 텍스트는 가독성 좋게, 아이콘과 일러스트 포함.
+				""", userName, visitCount, String.join(", ", topPlaces));
+
+		Map<String, Object> requestBody = Map.of(
+			"model", "dall-e-3",
+			"prompt", prompt,
+			"n", 1,
+			"size", "1024x1024",
+			"quality", "standard"
+		);
+
+		String json = objectMapper.writeValueAsString(requestBody);
+
+		Request request = new Request.Builder()
+			.url(IMAGE_API_URL)
+			.addHeader("Authorization", "Bearer " + apiKey)
+			.addHeader("Content-Type", "application/json")
+			.post(RequestBody.create(json, JSON))
+			.build();
+
+		try (Response response = client.newCall(request).execute()) {
+			if (!response.isSuccessful()) {
+				throw new IOException("DALL-E API 호출 실패: " + response.code() + " " + response.body().string());
+			}
+
+			String body = response.body().string();
+			JsonNode root = objectMapper.readTree(body);
+			return root.path("data").get(0).path("url").asText();
+		}
+	}
+
 	private String callApi(Map<String, Object> requestBody) throws IOException {
 		String json = objectMapper.writeValueAsString(requestBody);
 
-		Request request = new Request.Builder().url(API_URL).addHeader("Authorization", "Bearer " + apiKey)
+		Request request = new Request.Builder().url(CHAT_API_URL).addHeader("Authorization", "Bearer " + apiKey)
 				.addHeader("Content-Type", "application/json").post(RequestBody.create(json, JSON)).build();
 
 		try (Response response = client.newCall(request).execute()) {

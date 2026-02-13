@@ -20,6 +20,19 @@ export function useRecommend() {
 		}
 	}, []);
 
+	const getGuestRecommendations = useCallback(async (request: RecommendRequest) => {
+		setLoading(true);
+		setError(null);
+		try {
+			const response = await recommendApi.getGuestRecommendations(request);
+			setRecommendations(response.data);
+		} catch (err) {
+			setError(err as ApiError);
+		} finally {
+			setLoading(false);
+		}
+	}, []);
+
 	const getGroupRecommendations = useCallback(async (request: GroupRecommendRequest) => {
 		setLoading(true);
 		setError(null);
@@ -38,6 +51,7 @@ export function useRecommend() {
 		loading,
 		error,
 		getRecommendations,
+		getGuestRecommendations,
 		getGroupRecommendations,
 	};
 }

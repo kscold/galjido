@@ -15,6 +15,7 @@ import com.galjido.domain.recommend.dto.RecommendDto;
 import com.galjido.domain.visit.repository.VisitRepository;
 import com.galjido.infra.kakaomap.KakaoMapService;
 import com.galjido.infra.openai.OpenAiService;
+import com.galjido.infra.weather.WeatherService;
 
 @Service
 @Transactional(readOnly = true)
@@ -23,13 +24,15 @@ public class RecommendService {
 	private final VisitRepository visitRepository;
 	private final OpenAiService openAiService;
 	private final KakaoMapService kakaoMapService;
+	private final WeatherService weatherService;
 	private final ObjectMapper objectMapper;
 
 	public RecommendService(VisitRepository visitRepository, OpenAiService openAiService,
-			KakaoMapService kakaoMapService, ObjectMapper objectMapper) {
+			KakaoMapService kakaoMapService, WeatherService weatherService, ObjectMapper objectMapper) {
 		this.visitRepository = visitRepository;
 		this.openAiService = openAiService;
 		this.kakaoMapService = kakaoMapService;
+		this.weatherService = weatherService;
 		this.objectMapper = objectMapper;
 	}
 
@@ -80,6 +83,22 @@ public class RecommendService {
 		return parseAiRecommendation(aiResponse, request.latitude(), request.longitude());
 	}
 
+	/**
+	 * 게스트 추천 (방문 기록 제외 없이)
+	 */
+	public RecommendDto.RecommendResponse getGuestRecommendations(RecommendDto.RecommendRequest request)
+			throws IOException {
+		// 카카오맵에서 후보 장소 검색
+		List<Map<String, Object>> candidates = kakaoMapService.searchNearbyPlaces(request.latitude(),
+				request.longitude(), 3);
+
+		// 방문 기록 없이 바로 AI 추천
+		String aiResponse = openAiService.generateRecommendation("게스트 사용자 (취향 미파악)", List.of(), candidates,
+				request.companion(), request.mood(), request.budgetMax(), getCurrentWeather(), getCurrentTimeOfDay());
+
+		return parseAiRecommendation(aiResponse, request.latitude(), request.longitude());
+	}
+
 	// === 헬퍼 메서드 ===
 
 	private RecommendDto.RecommendResponse parseAiRecommendation(String aiResponse, double userLat, double userLng)
@@ -103,16 +122,11 @@ public class RecommendService {
 	}
 
 	private String getCurrentWeather() {
-		// TODO: 실제 날씨 API 연동
-		return "맑음";
+		// WeatherService 사용 (위도/경도는 추천 요청 시 전달 가능하도록 개선 가능)
+		return weatherService.getCurrentWeather(37.5665, 126.978); // 기본값: 서울
 	}
 
 	private String getCurrentTimeOfDay() {
-		int hour = LocalDateTime.now().getHour();
-		if (hour < 12)
-			return "오전";
-		if (hour < 18)
-			return "오후";
-		return "저녁";
+		return weatherService.getCurrentTimeOfDay();
 	}
 }

@@ -138,7 +138,14 @@ export default function MapPage() {
 							통계
 						</button>
 
-						<button className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-all hover:bg-gray-50">
+						<button
+							onClick={() => {
+								const shareUrl = `${window.location.origin}/share/1`;
+								navigator.clipboard.writeText(shareUrl);
+								alert('공유 링크가 복사되었습니다!');
+							}}
+							className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-all hover:bg-gray-50"
+						>
 							<Share2 className="h-4 w-4" />
 							공유
 						</button>

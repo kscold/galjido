@@ -15,6 +15,15 @@ export const recommendApi = {
 	},
 
 	/**
+	 * 게스트 추천 (로그인 불필요)
+	 */
+	async getGuestRecommendations(
+		request: RecommendRequest
+	): Promise<ApiResponse<RecommendResponse>> {
+		return apiClient.post<RecommendResponse>('/recommend/guest', request);
+	},
+
+	/**
 	 * 그룹 추천 요청
 	 */
 	async getGroupRecommendations(

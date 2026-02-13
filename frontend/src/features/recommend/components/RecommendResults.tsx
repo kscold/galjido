@@ -1,6 +1,7 @@
 'use client';
 
-import { DollarSign, MapPin, Navigation, Share2, Star } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { DollarSign, MapPin, Navigation, Star } from 'lucide-react';
 import type { RecommendResponse } from '@/types';
 
 interface RecommendResultsProps {
@@ -9,6 +10,8 @@ interface RecommendResultsProps {
 }
 
 export default function RecommendResults({ results, onReset }: RecommendResultsProps) {
+	const router = useRouter();
+
 	return (
 		<div className="space-y-6">
 			{/* Course Description */}
@@ -88,11 +91,11 @@ export default function RecommendResults({ results, onReset }: RecommendResultsP
 
 							{/* Actions */}
 							<div className="flex shrink-0 flex-col gap-2">
-								<button className="rounded-lg bg-primary-500 px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-primary-600">
+								<button
+									onClick={() => router.push('/map')}
+									className="rounded-lg bg-primary-500 px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-primary-600"
+								>
 									지도보기
-								</button>
-								<button className="rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-all hover:bg-gray-50">
-									<Share2 className="inline h-4 w-4" />
 								</button>
 							</div>
 						</div>
@@ -108,8 +111,11 @@ export default function RecommendResults({ results, onReset }: RecommendResultsP
 				>
 					다시 추천받기
 				</button>
-				<button className="flex-1 rounded-xl bg-primary-500 py-3 font-semibold text-white transition-all hover:bg-primary-600">
-					내 지도에 저장
+				<button
+					onClick={() => router.push('/map')}
+					className="flex-1 rounded-xl bg-primary-500 py-3 font-semibold text-white transition-all hover:bg-primary-600"
+				>
+					내 지도에서 보기
 				</button>
 			</div>
 		</div>

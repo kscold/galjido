@@ -54,13 +54,28 @@ export default function RecommendForm({ onSubmit, loading }: RecommendFormProps)
 		e.preventDefault();
 
 		// 현재 위치 사용 시 위치 가져오기
-		if (useCurrentLocation && !location) {
-			await handleGetCurrentLocation();
-			return;
+		let currentLocation = location;
+		if (useCurrentLocation && !currentLocation) {
+			setGettingLocation(true);
+			try {
+				const position = await new Promise<GeolocationPosition>((resolve, reject) => {
+					navigator.geolocation.getCurrentPosition(resolve, reject);
+				});
+				currentLocation = {
+					lat: position.coords.latitude,
+					lng: position.coords.longitude,
+				};
+				setLocation(currentLocation);
+			} catch {
+				alert('위치를 가져올 수 없습니다. 위치 권한을 확인해주세요.');
+				setGettingLocation(false);
+				return;
+			}
+			setGettingLocation(false);
 		}
 
 		// 위치가 없으면 기본값 (서울 시청)
-		const finalLocation = location || { lat: 37.5665, lng: 126.978 };
+		const finalLocation = currentLocation || { lat: 37.5665, lng: 126.978 };
 
 		await onSubmit({
 			latitude: finalLocation.lat,

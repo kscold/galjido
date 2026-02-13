@@ -34,6 +34,8 @@ public class SecurityConfig {
 				.authorizeHttpRequests(auth -> auth
 						// 공개 API
 						.requestMatchers("/api/auth/**", "/api/oauth2/**", "/api/admin/login").permitAll()
+						// 게스트 분석 API (로그인 불필요)
+						.requestMatchers("/api/guest/analyze", "/api/recommend/guest").permitAll()
 						// 어드민 API는 ADMIN 역할 필요
 						.requestMatchers("/api/admin/**").hasRole("ADMIN")
 						// 그 외 API는 인증 필요
@@ -46,8 +48,9 @@ public class SecurityConfig {
 	@Bean
 	public CorsConfigurationSource corsConfigurationSource() {
 		CorsConfiguration configuration = new CorsConfiguration();
-		configuration.addAllowedOrigin("http://localhost:3000"); // 프론트엔드 주소
-		configuration.addAllowedOrigin("https://galjido.vercel.app"); // 배포 주소 (나중에 설정)
+		configuration.addAllowedOrigin("http://localhost:3000");
+		configuration.addAllowedOrigin("https://galjido.kscold.com");
+		configuration.addAllowedOrigin("https://galjido.vercel.app");
 		configuration.addAllowedMethod("*");
 		configuration.addAllowedHeader("*");
 		configuration.setAllowCredentials(true);

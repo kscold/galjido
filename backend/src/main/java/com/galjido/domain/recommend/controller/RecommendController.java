@@ -33,6 +33,20 @@ public class RecommendController {
 	}
 
 	/**
+	 * 게스트 추천 (로그인 불필요, 방문 기록 제외 없이)
+	 */
+	@PostMapping("/guest")
+	public ApiResponse<RecommendDto.RecommendResponse> getGuestRecommendations(
+			@Valid @RequestBody RecommendDto.RecommendRequest request) {
+		try {
+			RecommendDto.RecommendResponse response = recommendService.getGuestRecommendations(request);
+			return ApiResponse.success(response, "게스트 AI 추천이 완료되었습니다");
+		} catch (Exception e) {
+			return ApiResponse.error(500, "추천 생성 중 오류가 발생했습니다: " + e.getMessage());
+		}
+	}
+
+	/**
 	 * 그룹 추천
 	 */
 	@PostMapping("/group")
