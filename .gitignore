@@ -21,7 +21,9 @@ Desktop.ini
 .env
 .env.local
 .env.*.local
+.env.production
 *.env
+!.env.example
 
 # Logs
 *.log
