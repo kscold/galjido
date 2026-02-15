@@ -1,21 +1,31 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Loader2, Plus, Sparkles, Users, X } from 'lucide-react';
 import { recommendApi } from '@/lib/api';
+import { getCurrentUserId } from '@/lib/auth/jwt';
+import { toast } from '@/lib/toast';
 import type { RecommendResponse } from '@/types';
 import RecommendResults from '@/features/recommend/components/RecommendResults';
 
 export default function GroupRecommendPage() {
 	const router = useRouter();
-	const [userIds, setUserIds] = useState<number[]>([1]); // 기본적으로 자신 포함
+	const [userIds, setUserIds] = useState<number[]>([]);
 	const [newUserId, setNewUserId] = useState('');
 	const [budgetMax, setBudgetMax] = useState(30000);
 	const [location, setLocation] = useState<{ lat: number; lng: number } | null>(null);
 	const [gettingLocation, setGettingLocation] = useState(false);
 	const [loading, setLoading] = useState(false);
 	const [result, setResult] = useState<RecommendResponse | null>(null);
+
+	// 로그인한 사용자를 자동으로 추가
+	useEffect(() => {
+		const currentUserId = getCurrentUserId();
+		if (currentUserId && !userIds.includes(currentUserId)) {
+			setUserIds([currentUserId]);
+		}
+	}, []);
 
 	const addUserId = () => {
 		const id = parseInt(newUserId);
@@ -42,7 +52,9 @@ export default function GroupRecommendPage() {
 			});
 		} catch (error) {
 			console.error('위치 가져오기 실패:', error);
-			alert('위치를 가져올 수 없습니다. 위치 권한을 확인해주세요.');
+			toast.error('위치를 가져올 수 없습니다', {
+				description: '위치 권한을 확인해주세요',
+			});
 		} finally {
 			setGettingLocation(false);
 		}
@@ -52,7 +64,9 @@ export default function GroupRecommendPage() {
 		e.preventDefault();
 
 		if (userIds.length < 2) {
-			alert('최소 2명 이상의 사용자가 필요합니다.');
+			toast.warning('최소 2명 이상의 사용자가 필요합니다', {
+				description: '친구를 추가해주세요',
+			});
 			return;
 		}
 
@@ -69,7 +83,9 @@ export default function GroupRecommendPage() {
 				};
 				setLocation(currentLocation);
 			} catch {
-				alert('위치를 가져올 수 없습니다.');
+				toast.error('위치를 가져올 수 없습니다', {
+					description: '위치 권한을 확인해주세요',
+				});
 				setGettingLocation(false);
 				return;
 			}
@@ -87,7 +103,9 @@ export default function GroupRecommendPage() {
 			setResult(response.data);
 		} catch (error) {
 			console.error('그룹 추천 실패:', error);
-			alert('추천에 실패했습니다.');
+			toast.error('추천에 실패했습니다', {
+				description: '다시 시도해주세요',
+			});
 		} finally {
 			setLoading(false);
 		}

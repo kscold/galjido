@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react';
 import exifr from 'exifr';
 import { AlertCircle, Calendar, Camera, MapPin, Upload, X } from 'lucide-react';
 import { useDropzone } from 'react-dropzone';
+import { toast } from '@/lib/toast';
 
 interface PhotoFile {
 	file: File;
@@ -98,7 +99,9 @@ export default function PhotoUploader({ onUpload }: PhotoUploaderProps) {
 			}, 1500);
 		} catch (error) {
 			console.error('Upload failed:', error);
-			alert('업로드 중 오류가 발생했습니다.');
+			toast.error('업로드에 실패했습니다', {
+				description: '다시 시도해주세요',
+			});
 		} finally {
 			setUploading(false);
 		}

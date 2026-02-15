@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { DollarSign, Loader2, MapPin, Sparkles, Users } from 'lucide-react';
+import { toast } from '@/lib/toast';
 import type { RecommendRequest } from '@/types';
 
 interface RecommendFormProps {
@@ -44,7 +45,9 @@ export default function RecommendForm({ onSubmit, loading }: RecommendFormProps)
 			});
 		} catch (error) {
 			console.error('위치 가져오기 실패:', error);
-			alert('위치를 가져올 수 없습니다. 위치 권한을 확인해주세요.');
+			toast.error('위치를 가져올 수 없습니다', {
+				description: '위치 권한을 확인해주세요',
+			});
 		} finally {
 			setGettingLocation(false);
 		}
@@ -67,7 +70,9 @@ export default function RecommendForm({ onSubmit, loading }: RecommendFormProps)
 				};
 				setLocation(currentLocation);
 			} catch {
-				alert('위치를 가져올 수 없습니다. 위치 권한을 확인해주세요.');
+				toast.error('위치를 가져올 수 없습니다', {
+					description: '위치 권한을 확인해주세요',
+				});
 				setGettingLocation(false);
 				return;
 			}

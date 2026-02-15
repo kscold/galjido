@@ -1,0 +1,12 @@
+# 갈지도 - robots.txt
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+# 크롤링 속도 제한
+Crawl-delay: 1
+
+# Sitemap
+Sitemap: https://galjido.kscold.com/sitemap.xml

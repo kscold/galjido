@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Geist_Mono } from 'next/font/google';
 import localFont from 'next/font/local';
+import Toaster from '@/components/common/Toaster';
 import './globals.css';
 
 const pretendard = localFont({
@@ -46,6 +47,48 @@ export const metadata: Metadata = {
 	description:
 		'사진만 올리면 방문 기록이 자동으로 쌓이고, AI가 안 가봤는데 좋아할 곳을 추천해주는 서비스',
 	keywords: ['맛집', '지도', 'AI', '추천', '방문기록', '갈지도'],
+	authors: [{ name: '갈지도 팀' }],
+	creator: '갈지도',
+	publisher: '갈지도',
+	metadataBase: new URL('https://galjido.kscold.com'),
+	openGraph: {
+		type: 'website',
+		locale: 'ko_KR',
+		url: 'https://galjido.kscold.com',
+		title: '갈지도 | 사진만 올리면 나만의 맛집 지도',
+		description: '사진만 올리면 방문 기록이 자동으로 쌓이고, AI가 안 가봤는데 좋아할 곳을 추천해주는 서비스',
+		siteName: '갈지도',
+		images: [
+			{
+				url: '/og-image.png',
+				width: 1200,
+				height: 630,
+				alt: '갈지도 - AI 맛집 추천 서비스',
+			},
+		],
+	},
+	twitter: {
+		card: 'summary_large_image',
+		title: '갈지도 | 사진만 올리면 나만의 맛집 지도',
+		description: '사진만 올리면 방문 기록이 자동으로 쌓이고, AI가 안 가봤는데 좋아할 곳을 추천해주는 서비스',
+		images: ['/og-image.png'],
+	},
+	viewport: {
+		width: 'device-width',
+		initialScale: 1,
+		maximumScale: 1,
+	},
+	robots: {
+		index: true,
+		follow: true,
+		googleBot: {
+			index: true,
+			follow: true,
+			'max-video-preview': -1,
+			'max-image-preview': 'large',
+			'max-snippet': -1,
+		},
+	},
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -59,6 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 			</head>
 			<body className={`${pretendard.variable} ${geistMono.variable} font-sans antialiased`}>
 				{children}
+				<Toaster />
 			</body>
 		</html>
 	);

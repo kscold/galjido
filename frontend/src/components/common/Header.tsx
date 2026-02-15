@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import GaljidoLogo from './GaljidoLogo';
+import MobileNav from './MobileNav';
 
 export default function Header() {
 	return (
@@ -43,13 +44,16 @@ export default function Header() {
 					</Link>
 				</nav>
 
-				{/* CTA */}
+				{/* Desktop CTA */}
 				<Link
 					href="/upload"
-					className="inline-flex items-center rounded-full bg-gray-900 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-gray-800 hover:shadow-md active:scale-[0.97]"
+					className="hidden items-center rounded-full bg-gray-900 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-gray-800 hover:shadow-md active:scale-[0.97] md:inline-flex"
 				>
 					시작하기
 				</Link>
+
+				{/* Mobile Menu */}
+				<MobileNav />
 			</div>
 		</header>
 	);

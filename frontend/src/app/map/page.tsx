@@ -7,6 +7,8 @@ import { ArrowLeft, Download, Loader2, Share2, Sparkles, Upload } from 'lucide-r
 import MapFilters, { type FilterState } from '@/features/map/components/MapFilters';
 import StatsPanel from '@/features/map/components/StatsPanel';
 import { useVisits } from '@/hooks';
+import { getCurrentUserId } from '@/lib/auth/jwt';
+import { toast } from '@/lib/toast';
 import type { Visit } from '@/types';
 
 // 카카오맵을 SSR 제외하고 클라이언트에서만 로드
@@ -140,9 +142,18 @@ export default function MapPage() {
 
 						<button
 							onClick={() => {
-								const shareUrl = `${window.location.origin}/share/1`;
+								const currentUserId = getCurrentUserId();
+								if (!currentUserId) {
+									toast.warning('로그인이 필요합니다', {
+										description: '먼저 로그인해주세요',
+									});
+									return;
+								}
+								const shareUrl = `${window.location.origin}/share/${currentUserId}`;
 								navigator.clipboard.writeText(shareUrl);
-								alert('공유 링크가 복사되었습니다!');
+								toast.success('공유 링크가 복사되었습니다!', {
+									description: '친구들과 공유해보세요',
+								});
 							}}
 							className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-all hover:bg-gray-50"
 						>

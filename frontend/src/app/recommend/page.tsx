@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, Sparkles, Wand2 } from 'lucide-react';
 import RecommendForm from '@/features/recommend/components/RecommendForm';
 import RecommendResults from '@/features/recommend/components/RecommendResults';
+import SkeletonCard from '@/components/common/SkeletonCard';
 import { useRecommend } from '@/hooks';
 import { authApi } from '@/lib/api/auth';
 import type { RecommendRequest } from '@/types';
@@ -65,19 +66,35 @@ export default function RecommendPage() {
 				</div>
 
 				{/* Form or Results */}
-				<div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
-					{!showResults || !recommendations ? (
-						<RecommendForm onSubmit={handleSubmit} loading={loading} />
-					) : (
-						<RecommendResults results={recommendations} onReset={handleReset} />
-					)}
-
-					{error && (
-						<div className="mt-6 rounded-lg bg-red-50 p-4 text-sm text-red-800">
-							{error.message}
+				{loading ? (
+					<div className="space-y-4">
+						<div className="mb-6 text-center">
+							<div className="inline-flex items-center gap-2 rounded-full bg-primary-50 px-4 py-2">
+								<div className="h-4 w-4 animate-spin rounded-full border-2 border-primary-500 border-t-transparent" />
+								<span className="text-sm font-medium text-primary-700">
+									AI가 맞춤 추천을 생성하고 있어요...
+								</span>
+							</div>
 						</div>
-					)}
-				</div>
+						<SkeletonCard />
+						<SkeletonCard />
+						<SkeletonCard />
+					</div>
+				) : (
+					<div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
+						{!showResults || !recommendations ? (
+							<RecommendForm onSubmit={handleSubmit} loading={loading} />
+						) : (
+							<RecommendResults results={recommendations} onReset={handleReset} />
+						)}
+
+						{error && (
+							<div className="mt-6 rounded-lg bg-red-50 p-4 text-sm text-red-800">
+								{error.message}
+							</div>
+						)}
+					</div>
+				)}
 
 				{/* Info */}
 				{!showResults && (

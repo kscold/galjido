@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Brain, Coffee, DollarSign, MapPin, RefreshCw, Sparkles } from 'lucide-react';
 import { tasteApi } from '@/lib/api';
+import { toast } from '@/lib/toast';
 import type { TasteProfile } from '@/types';
 
 export default function ProfilePage() {
@@ -32,10 +33,14 @@ export default function ProfilePage() {
 		try {
 			const response = await tasteApi.updateProfile();
 			setProfile(response.data);
-			alert('취향 프로필이 갱신되었습니다!');
+			toast.success('취향 프로필이 갱신되었습니다!', {
+				description: 'AI가 방문 기록을 분석했어요',
+			});
 		} catch (error) {
 			console.error('프로필 갱신 실패:', error);
-			alert('프로필 갱신에 실패했습니다.');
+			toast.error('프로필 갱신에 실패했습니다', {
+				description: '다시 시도해주세요',
+			});
 		} finally {
 			setUpdating(false);
 		}

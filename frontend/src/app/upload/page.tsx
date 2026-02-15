@@ -6,9 +6,11 @@ import { ArrowLeft, CheckCircle2, Loader2, Sparkles } from 'lucide-react';
 import PhotoUploader from '@/features/upload/components/PhotoUploader';
 import AnalysisResultCard from '@/features/upload/components/AnalysisResultCard';
 import LoginPromptBanner from '@/features/upload/components/LoginPromptBanner';
+import LoadingSteps from '@/components/common/LoadingSteps';
 import { guestApi } from '@/lib/api/guest';
 import { authApi } from '@/lib/api/auth';
 import { guestStorage } from '@/lib/guestStorage';
+import { toast } from '@/lib/toast';
 import type { PhotoAnalysisResult } from '@/types/guest';
 
 type Step = 'select' | 'analyzing' | 'results';
@@ -47,7 +49,9 @@ export default function UploadPage() {
 		} catch (error) {
 			console.error('Analysis error:', error);
 			setStep('select');
-			alert('사진 분석 중 오류가 발생했습니다. 다시 시도해주세요.');
+			toast.error('사진 분석에 실패했습니다', {
+				description: '다시 시도해주세요',
+			});
 		}
 	};
 
@@ -59,7 +63,9 @@ export default function UploadPage() {
 			setSaved(true);
 		} catch (error) {
 			console.error('Save error:', error);
-			alert('저장 중 오류가 발생했습니다.');
+			toast.error('저장에 실패했습니다', {
+				description: '잠시 후 다시 시도해주세요',
+			});
 		} finally {
 			setSaving(false);
 		}
@@ -110,24 +116,24 @@ export default function UploadPage() {
 
 				{/* Step: Analyzing */}
 				{step === 'analyzing' && (
-					<div className="mx-auto max-w-md text-center">
-						<div className="rounded-2xl border border-gray-200 bg-white p-12">
-							<div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-primary-50">
-								<Loader2 className="h-10 w-10 animate-spin text-primary-500" />
+					<div className="mx-auto max-w-md">
+						<div className="rounded-2xl border border-gray-200 bg-white p-8">
+							<div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-primary-50">
+								<Loader2 className="h-8 w-8 animate-spin text-primary-500" />
 							</div>
-							<h2 className="mb-2 text-xl font-bold text-gray-900">AI가 분석 중이에요</h2>
-							<p className="text-gray-500">
-								사진 속 음식, 분위기, 가격대를 파악하고 있어요
-							</p>
-							<div className="mt-6 flex justify-center gap-1">
-								{[0, 1, 2].map((i) => (
-									<div
-										key={i}
-										className="h-2 w-2 rounded-full bg-primary-400 animate-bounce"
-										style={{ animationDelay: `${i * 150}ms` }}
-									/>
-								))}
-							</div>
+							<h2 className="mb-6 text-center text-xl font-bold text-gray-900">
+								AI가 분석 중이에요
+							</h2>
+
+							<LoadingSteps
+								steps={[
+									{ label: 'EXIF 데이터 추출 중...', duration: 1500 },
+									{ label: 'AI가 음식 종류 파악 중...', duration: 2000 },
+									{ label: '분위기와 인테리어 분석 중...', duration: 2000 },
+									{ label: '가격대 추정 중...', duration: 1500 },
+									{ label: '장소 정보 매칭 중...', duration: 2000 },
+								]}
+							/>
 						</div>
 					</div>
 				)}
