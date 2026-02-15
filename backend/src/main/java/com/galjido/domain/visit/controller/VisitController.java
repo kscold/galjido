@@ -4,29 +4,31 @@ import java.util.List;
 
 import jakarta.validation.Valid;
 
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import com.galjido.domain.visit.dto.VisitDto;
 import com.galjido.domain.visit.service.VisitService;
+import com.galjido.global.security.CustomUserDetails;
 import com.galjido.global.util.ApiResponse;
+
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/visits")
+@RequiredArgsConstructor
 public class VisitController {
 
 	private final VisitService visitService;
-
-	public VisitController(VisitService visitService) {
-		this.visitService = visitService;
-	}
 
 	/**
 	 * 사진 업로드 → 방문 기록 생성
 	 */
 	@PostMapping("/upload")
-	public ApiResponse<VisitDto.UploadResponse> uploadPhotos(@RequestParam Long userId,
+	public ApiResponse<VisitDto.UploadResponse> uploadPhotos(
+			@AuthenticationPrincipal CustomUserDetails userDetails,
 			@Valid @RequestBody VisitDto.UploadRequest request) {
-		VisitDto.UploadResponse response = visitService.uploadPhotos(userId, request);
+		VisitDto.UploadResponse response = visitService.uploadPhotos(userDetails.getId(), request);
 		return ApiResponse.success(response, response.visits().size() + "개의 방문 기록이 생성되었습니다");
 	}
 
@@ -34,8 +36,9 @@ public class VisitController {
 	 * 내 방문 기록 조회
 	 */
 	@GetMapping
-	public ApiResponse<List<VisitDto.VisitResponse>> getMyVisits(@RequestParam Long userId) {
-		List<VisitDto.VisitResponse> visits = visitService.getMyVisits(userId);
+	public ApiResponse<List<VisitDto.VisitResponse>> getMyVisits(
+			@AuthenticationPrincipal CustomUserDetails userDetails) {
+		List<VisitDto.VisitResponse> visits = visitService.getMyVisits(userDetails.getId());
 		return ApiResponse.success(visits);
 	}
 
@@ -43,8 +46,9 @@ public class VisitController {
 	 * 지도용 방문 기록 조회
 	 */
 	@GetMapping("/map")
-	public ApiResponse<List<VisitDto.VisitResponse>> getVisitsForMap(@RequestParam Long userId) {
-		List<VisitDto.VisitResponse> visits = visitService.getVisitsForMap(userId);
+	public ApiResponse<List<VisitDto.VisitResponse>> getVisitsForMap(
+			@AuthenticationPrincipal CustomUserDetails userDetails) {
+		List<VisitDto.VisitResponse> visits = visitService.getVisitsForMap(userDetails.getId());
 		return ApiResponse.success(visits);
 	}
 
@@ -52,8 +56,8 @@ public class VisitController {
 	 * 방문 통계
 	 */
 	@GetMapping("/stats")
-	public ApiResponse<VisitDto.StatsResponse> getStats(@RequestParam Long userId) {
-		VisitDto.StatsResponse stats = visitService.getStats(userId);
+	public ApiResponse<VisitDto.StatsResponse> getStats(@AuthenticationPrincipal CustomUserDetails userDetails) {
+		VisitDto.StatsResponse stats = visitService.getStats(userDetails.getId());
 		return ApiResponse.success(stats);
 	}
 }

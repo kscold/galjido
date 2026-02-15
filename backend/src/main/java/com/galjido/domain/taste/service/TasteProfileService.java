@@ -19,8 +19,11 @@ import com.galjido.domain.visit.entity.Visit;
 import com.galjido.domain.visit.repository.VisitRepository;
 import com.galjido.infra.openai.OpenAiService;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
 @Transactional(readOnly = true)
+@RequiredArgsConstructor
 public class TasteProfileService {
 
 	private final TasteProfileRepository tasteProfileRepository;
@@ -28,15 +31,6 @@ public class TasteProfileService {
 	private final VisitRepository visitRepository;
 	private final OpenAiService openAiService;
 	private final ObjectMapper objectMapper;
-
-	public TasteProfileService(TasteProfileRepository tasteProfileRepository, UserRepository userRepository,
-			VisitRepository visitRepository, OpenAiService openAiService, ObjectMapper objectMapper) {
-		this.tasteProfileRepository = tasteProfileRepository;
-		this.userRepository = userRepository;
-		this.visitRepository = visitRepository;
-		this.openAiService = openAiService;
-		this.objectMapper = objectMapper;
-	}
 
 	/**
 	 * 내 취향 프로필 조회 (없으면 생성)

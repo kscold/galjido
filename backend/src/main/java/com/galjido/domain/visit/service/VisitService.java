@@ -18,8 +18,11 @@ import com.galjido.domain.taste.service.TasteProfileService;
 import com.galjido.infra.kakaomap.KakaoMapService;
 import com.galjido.infra.openai.OpenAiService;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
 @Transactional(readOnly = true)
+@RequiredArgsConstructor
 public class VisitService {
 
 	private final VisitRepository visitRepository;
@@ -28,16 +31,6 @@ public class VisitService {
 	private final KakaoMapService kakaoMapService;
 	private final TasteProfileService tasteProfileService;
 	private final ObjectMapper objectMapper;
-
-	public VisitService(VisitRepository visitRepository, UserRepository userRepository, OpenAiService openAiService,
-			KakaoMapService kakaoMapService, TasteProfileService tasteProfileService, ObjectMapper objectMapper) {
-		this.visitRepository = visitRepository;
-		this.userRepository = userRepository;
-		this.openAiService = openAiService;
-		this.kakaoMapService = kakaoMapService;
-		this.tasteProfileService = tasteProfileService;
-		this.objectMapper = objectMapper;
-	}
 
 	/**
 	 * 사진 업로드 → 방문 기록 생성 (EXIF + AI 분석 + Reverse Geocoding)

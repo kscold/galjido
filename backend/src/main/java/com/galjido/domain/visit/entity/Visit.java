@@ -10,8 +10,15 @@ import org.hibernate.type.SqlTypes;
 
 import com.galjido.domain.user.entity.User;
 
+import lombok.AccessLevel;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
 @Entity
 @Table(name = "visits")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Visit {
 
 	@Id
@@ -59,9 +66,7 @@ public class Visit {
 	@Column(name = "created_at")
 	private LocalDateTime createdAt;
 
-	protected Visit() {
-	}
-
+	@Builder
 	public Visit(User user, String placeName, String address, Double latitude, Double longitude,
 			LocalDateTime visitedAt, String photoUrl) {
 		this.user = user;
@@ -72,50 +77,6 @@ public class Visit {
 		this.visitedAt = visitedAt;
 		this.photoUrl = photoUrl;
 		this.createdAt = LocalDateTime.now();
-	}
-
-	// Getters
-	public Long getId() {
-		return id;
-	}
-	public User getUser() {
-		return user;
-	}
-	public String getPlaceName() {
-		return placeName;
-	}
-	public String getAddress() {
-		return address;
-	}
-	public Double getLatitude() {
-		return latitude;
-	}
-	public Double getLongitude() {
-		return longitude;
-	}
-	public LocalDateTime getVisitedAt() {
-		return visitedAt;
-	}
-	public String getPhotoUrl() {
-		return photoUrl;
-	}
-	public String getFoodType() {
-		return foodType;
-	}
-	public String getAtmosphere() {
-		return atmosphere;
-	}
-	public String getPriceRange() {
-		return priceRange;
-	}
-	public Double getSatisfactionScore() {
-		return satisfactionScore;
-	}
-	public Map<String, Object> getAiAnalysis() {
-		return aiAnalysis;
-	}
-	public LocalDateTime getCreatedAt() {
-		return createdAt;
 	}
 
 	// AI 분석 결과 업데이트

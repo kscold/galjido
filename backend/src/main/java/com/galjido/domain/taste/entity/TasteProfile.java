@@ -10,8 +10,15 @@ import org.hibernate.type.SqlTypes;
 
 import com.galjido.domain.user.entity.User;
 
+import lombok.AccessLevel;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
 @Entity
 @Table(name = "taste_profiles")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class TasteProfile {
 
 	@Id
@@ -41,35 +48,10 @@ public class TasteProfile {
 	@Column(name = "updated_at")
 	private LocalDateTime updatedAt;
 
-	protected TasteProfile() {
-	}
-
+	@Builder
 	public TasteProfile(User user) {
 		this.user = user;
 		this.updatedAt = LocalDateTime.now();
-	}
-
-	// Getters
-	public Long getId() {
-		return id;
-	}
-	public User getUser() {
-		return user;
-	}
-	public Map<String, Double> getFoodPreferences() {
-		return foodPreferences;
-	}
-	public Map<String, Double> getAtmospherePreferences() {
-		return atmospherePreferences;
-	}
-	public Map<String, Integer> getPriceRange() {
-		return priceRange;
-	}
-	public Map<String, Double> getActiveAreas() {
-		return activeAreas;
-	}
-	public LocalDateTime getUpdatedAt() {
-		return updatedAt;
 	}
 
 	public void updatePreferences(Map<String, Double> foodPreferences, Map<String, Double> atmospherePreferences,

@@ -4,8 +4,15 @@ import java.time.LocalDateTime;
 
 import jakarta.persistence.*;
 
+import lombok.AccessLevel;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
 @Entity
 @Table(name = "users")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class User {
 
 	@Id
@@ -31,10 +38,8 @@ public class User {
 	@Column(name = "created_at")
 	private LocalDateTime createdAt;
 
-	protected User() {
-	}
-
 	// 로컬 회원가입용 생성자
+	@Builder(builderMethodName = "localBuilder")
 	public User(String email, String name) {
 		this.email = email;
 		this.name = name;
@@ -44,6 +49,7 @@ public class User {
 	}
 
 	// 소셜 로그인용 생성자
+	@Builder(builderMethodName = "socialBuilder")
 	public User(String email, String name, String provider, String providerId) {
 		this.email = email;
 		this.name = name;
@@ -51,34 +57,6 @@ public class User {
 		this.provider = provider;
 		this.providerId = providerId;
 		this.createdAt = LocalDateTime.now();
-	}
-
-	public Long getId() {
-		return id;
-	}
-
-	public String getEmail() {
-		return email;
-	}
-
-	public String getName() {
-		return name;
-	}
-
-	public UserRole getRole() {
-		return role;
-	}
-
-	public String getProvider() {
-		return provider;
-	}
-
-	public String getProviderId() {
-		return providerId;
-	}
-
-	public LocalDateTime getCreatedAt() {
-		return createdAt;
 	}
 
 	public void updateName(String name) {

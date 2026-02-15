@@ -11,20 +11,16 @@ import com.galjido.domain.user.repository.UserRepository;
 import com.galjido.domain.visit.repository.VisitRepository;
 import com.galjido.global.error.BusinessException;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
 @Transactional(readOnly = true)
+@RequiredArgsConstructor
 public class UserService {
 
 	private final UserRepository userRepository;
 	private final TasteProfileRepository tasteProfileRepository;
 	private final VisitRepository visitRepository;
-
-	public UserService(UserRepository userRepository, TasteProfileRepository tasteProfileRepository,
-			VisitRepository visitRepository) {
-		this.userRepository = userRepository;
-		this.tasteProfileRepository = tasteProfileRepository;
-		this.visitRepository = visitRepository;
-	}
 
 	@Transactional
 	public UserDto.UserResponse register(UserDto.RegisterRequest request) {

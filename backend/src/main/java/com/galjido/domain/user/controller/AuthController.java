@@ -10,15 +10,14 @@ import com.galjido.domain.user.dto.UserDto;
 import com.galjido.domain.user.service.UserService;
 import com.galjido.global.util.ApiResponse;
 
+import lombok.RequiredArgsConstructor;
+
 @RestController
 @RequestMapping("/api/auth")
+@RequiredArgsConstructor
 public class AuthController {
 
 	private final UserService userService;
-
-	public AuthController(UserService userService) {
-		this.userService = userService;
-	}
 
 	@PostMapping("/register")
 	public ResponseEntity<ApiResponse<UserDto.UserResponse>> register(
