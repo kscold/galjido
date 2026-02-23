@@ -1,10 +1,10 @@
-# 프로덕션 환경 설정
+# 프로덕션 환경 설정 — 실제 값은 환경변수로 주입 (절대 키 직접 기입 금지)
 spring:
   datasource:
-    url: jdbc:postgresql://${DB_HOST:postgres}:5432/${DB_NAME:galjido}
-    username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
-    
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/${DB_NAME:galjido}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+
   jpa:
     hibernate:
       ddl-auto: update
@@ -12,7 +12,39 @@ spring:
     properties:
       hibernate:
         format_sql: false
-        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+# OpenAI API
+openai:
+  api-key: ${OPENAI_API_KEY}
+  model: gpt-4o
+
+# 카카오맵 API
+kakao:
+  rest-api-key: ${KAKAO_REST_API_KEY}
+
+# OpenWeatherMap API
+openweathermap:
+  api-key: ${OPENWEATHERMAP_API_KEY}
+
+# CORS
+cors:
+  allowed-origins: ${CORS_ORIGINS:https://galjido.kscold.com}
+
+# JWT
+jwt:
+  secret: ${JWT_SECRET}
+  token-validity-in-seconds: 86400
+
+# OAuth2
+oauth2:
+  kakao:
+    client-id: ${KAKAO_CLIENT_ID}
+    client-secret: ${KAKAO_CLIENT_SECRET}
+    redirect-uri: ${KAKAO_REDIRECT_URI:https://galjido.kscold.com/api/oauth2/callback/kakao}
+  google:
+    client-id: ${GOOGLE_CLIENT_ID:}
+    client-secret: ${GOOGLE_CLIENT_SECRET:}
+    redirect-uri: ${GOOGLE_REDIRECT_URI:https://galjido.kscold.com/api/oauth2/callback/google}
 
 # 로깅
 logging:

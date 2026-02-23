@@ -25,8 +25,7 @@ public class VisitController {
 	 * 사진 업로드 → 방문 기록 생성
 	 */
 	@PostMapping("/upload")
-	public ApiResponse<VisitDto.UploadResponse> uploadPhotos(
-			@AuthenticationPrincipal CustomUserDetails userDetails,
+	public ApiResponse<VisitDto.UploadResponse> uploadPhotos(@AuthenticationPrincipal CustomUserDetails userDetails,
 			@Valid @RequestBody VisitDto.UploadRequest request) {
 		VisitDto.UploadResponse response = visitService.uploadPhotos(userDetails.getId(), request);
 		return ApiResponse.success(response, response.visits().size() + "개의 방문 기록이 생성되었습니다");

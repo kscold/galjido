@@ -115,4 +115,31 @@ public class KakaoMapService {
 			throws IOException {
 		return searchPlaces("음식점", latitude, longitude, radiusKm * 1000);
 	}
+
+	/**
+	 * 좌표 반경 50m 이내에서 가장 가까운 장소명 검색 음식점 카테고리로 검색 후 가장 가까운 결과 반환, 없으면 null
+	 */
+	public String findNearestPlaceName(double latitude, double longitude) {
+		String url = String.format("%s?query=음식점&x=%f&y=%f&radius=50&sort=distance&size=1", SEARCH_URL, longitude,
+				latitude);
+
+		Request request = new Request.Builder().url(url).addHeader("Authorization", "KakaoAK " + apiKey).get().build();
+
+		try (Response response = client.newCall(request).execute()) {
+			if (!response.isSuccessful() || response.body() == null) {
+				return null;
+			}
+
+			JsonNode root = objectMapper.readTree(response.body().string());
+			JsonNode documents = root.path("documents");
+
+			if (documents.isArray() && documents.size() > 0) {
+				return documents.get(0).path("place_name").asText(null);
+			}
+			return null;
+		} catch (IOException e) {
+			System.err.println("Kakao 장소 검색 실패: " + e.getMessage());
+			return null;
+		}
+	}
 }

@@ -153,22 +153,13 @@ public class OpenAiService {
 				배경은 그라데이션, 텍스트는 가독성 좋게, 아이콘과 일러스트 포함.
 				""", userName, visitCount, String.join(", ", topPlaces));
 
-		Map<String, Object> requestBody = Map.of(
-			"model", "dall-e-3",
-			"prompt", prompt,
-			"n", 1,
-			"size", "1024x1024",
-			"quality", "standard"
-		);
+		Map<String, Object> requestBody = Map.of("model", "dall-e-3", "prompt", prompt, "n", 1, "size", "1024x1024",
+				"quality", "standard");
 
 		String json = objectMapper.writeValueAsString(requestBody);
 
-		Request request = new Request.Builder()
-			.url(IMAGE_API_URL)
-			.addHeader("Authorization", "Bearer " + apiKey)
-			.addHeader("Content-Type", "application/json")
-			.post(RequestBody.create(json, JSON))
-			.build();
+		Request request = new Request.Builder().url(IMAGE_API_URL).addHeader("Authorization", "Bearer " + apiKey)
+				.addHeader("Content-Type", "application/json").post(RequestBody.create(json, JSON)).build();
 
 		try (Response response = client.newCall(request).execute()) {
 			if (!response.isSuccessful()) {

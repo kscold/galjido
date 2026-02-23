@@ -27,8 +27,7 @@ public class RecommendController {
 			@AuthenticationPrincipal CustomUserDetails userDetails,
 			@Valid @RequestBody RecommendDto.RecommendRequest request) {
 		try {
-			RecommendDto.RecommendResponse response = recommendService.getRecommendations(userDetails.getId(),
-					request);
+			RecommendDto.RecommendResponse response = recommendService.getRecommendations(userDetails.getId(), request);
 			return ApiResponse.success(response, "AI 추천이 완료되었습니다");
 		} catch (Exception e) {
 			return ApiResponse.error(500, "추천 생성 중 오류가 발생했습니다: " + e.getMessage());

@@ -20,7 +20,6 @@ spring:
     properties:
       hibernate:
         format_sql: true
-        dialect: org.hibernate.spatial.dialect.postgis.PostgisDialect
 
 # OpenAI API
 openai:
@@ -30,6 +29,10 @@ openai:
 # 카카오맵 API
 kakao:
   rest-api-key: ${KAKAO_REST_API_KEY:}
+
+# OpenWeatherMap API
+openweathermap:
+  api-key: ${OPENWEATHERMAP_API_KEY:}
 
 # CORS
 cors:

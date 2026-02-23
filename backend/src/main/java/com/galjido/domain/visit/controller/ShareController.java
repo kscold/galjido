@@ -5,8 +5,8 @@ import java.util.List;
 import org.springframework.web.bind.annotation.*;
 
 import com.galjido.domain.visit.dto.VisitDto;
-import com.galjido.domain.visit.service.VisitService;
 import com.galjido.domain.visit.service.ShareService;
+import com.galjido.domain.visit.service.VisitService;
 import com.galjido.global.util.ApiResponse;
 
 @RestController

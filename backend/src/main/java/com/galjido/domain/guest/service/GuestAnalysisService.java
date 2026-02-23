@@ -58,26 +58,16 @@ public class GuestAnalysisService {
 	 */
 	@Transactional
 	public GuestDto.SaveResponse saveAsVisits(Long userId, GuestDto.SaveRequest request) {
-		User user = userRepository.findById(userId)
-				.orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다"));
+		User user = userRepository.findById(userId).orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다"));
 
 		int savedCount = 0;
 		for (GuestDto.PhotoAnalysisResult result : request.results()) {
-			Visit visit = new Visit(
-					user,
-					result.foodName() != null ? result.foodName() : "장소명 미정",
-					result.address() != null ? result.address() : "주소 없음",
-					result.latitude(),
-					result.longitude(),
-					result.visitedDate() != null ? result.visitedDate() : LocalDateTime.now(),
-					result.photoUrl());
+			Visit visit = new Visit(user, result.foodName() != null ? result.foodName() : "장소명 미정",
+					result.address() != null ? result.address() : "주소 없음", result.latitude(), result.longitude(),
+					result.visitedDate() != null ? result.visitedDate() : LocalDateTime.now(), result.photoUrl());
 
-			visit.updateAiAnalysis(
-					result.foodType(),
-					result.atmosphere(),
-					result.priceRange(),
-					result.satisfactionScore(),
-					result.aiAnalysis());
+			visit.updateAiAnalysis(result.foodType(), result.atmosphere(), result.priceRange(),
+					result.satisfactionScore(), result.aiAnalysis());
 
 			visitRepository.save(visit);
 			savedCount++;
@@ -110,26 +100,16 @@ public class GuestAnalysisService {
 		List<String> tags = aiAnalysis.containsKey("tags") ? (List<String>) aiAnalysis.get("tags") : List.of();
 		String description = (String) aiAnalysis.getOrDefault("description", "");
 
-		return new GuestDto.PhotoAnalysisResult(
-				photo.photoUrl(),
-				address,
-				photo.latitude(),
-				photo.longitude(),
-				photo.visitedDate(),
-				foodType,
-				foodName,
-				atmosphere,
-				priceRange,
-				estimatedPrice,
-				satisfactionScore,
-				tags,
-				description,
-				aiAnalysis);
+		return new GuestDto.PhotoAnalysisResult(photo.photoUrl(), address, photo.latitude(), photo.longitude(),
+				photo.visitedDate(), foodType, foodName, atmosphere, priceRange, estimatedPrice, satisfactionScore,
+				tags, description, aiAnalysis);
 	}
 
 	private Double convertToDouble(Object value) {
-		if (value == null) return null;
-		if (value instanceof Number) return ((Number) value).doubleValue();
+		if (value == null)
+			return null;
+		if (value instanceof Number)
+			return ((Number) value).doubleValue();
 		try {
 			return Double.parseDouble(value.toString());
 		} catch (NumberFormatException e) {
@@ -138,8 +118,10 @@ public class GuestAnalysisService {
 	}
 
 	private Integer convertToInteger(Object value) {
-		if (value == null) return null;
-		if (value instanceof Number) return ((Number) value).intValue();
+		if (value == null)
+			return null;
+		if (value instanceof Number)
+			return ((Number) value).intValue();
 		try {
 			return Integer.parseInt(value.toString());
 		} catch (NumberFormatException e) {

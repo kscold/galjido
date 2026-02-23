@@ -9,12 +9,12 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.galjido.domain.taste.service.TasteProfileService;
 import com.galjido.domain.user.entity.User;
 import com.galjido.domain.user.repository.UserRepository;
 import com.galjido.domain.visit.dto.VisitDto;
 import com.galjido.domain.visit.entity.Visit;
 import com.galjido.domain.visit.repository.VisitRepository;
-import com.galjido.domain.taste.service.TasteProfileService;
 import com.galjido.infra.kakaomap.KakaoMapService;
 import com.galjido.infra.openai.OpenAiService;
 
@@ -81,11 +81,18 @@ public class VisitService {
 		// 2. OpenAI Vision 분석
 		Map<String, Object> aiAnalysis = openAiService.analyzePhoto(photoUrl);
 
-		// 3. Visit 엔티티 생성
-		Visit visit = new Visit(user, "장소명 미정", addressInfo.getOrDefault("address", "주소 없음"), latitude, longitude,
+		// 3. 장소명 결정: Kakao 키워드 검색(반경 50m) → 주소 앞부분 → 기본값
+		String placeName = kakaoMapService.findNearestPlaceName(latitude, longitude);
+		if (placeName == null || placeName.isBlank()) {
+			String address = addressInfo.getOrDefault("address", "");
+			placeName = address.isBlank() ? "장소명 미정" : address;
+		}
+
+		// 4. Visit 엔티티 생성
+		Visit visit = new Visit(user, placeName, addressInfo.getOrDefault("address", "주소 없음"), latitude, longitude,
 				visitedAt, photoUrl);
 
-		// 4. AI 분석 결과 업데이트
+		// 5. AI 분석 결과 업데이트
 		String foodType = (String) aiAnalysis.getOrDefault("foodType", "기타");
 		String atmosphere = (String) aiAnalysis.getOrDefault("atmosphere", "캐주얼");
 		String priceRange = (String) aiAnalysis.getOrDefault("priceRange", "중가");

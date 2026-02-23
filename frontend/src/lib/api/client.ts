@@ -47,8 +47,10 @@ class ApiClient {
 
 				// Handle specific status codes
 				if (apiError.status === 401) {
-					// TODO: Handle unauthorized (redirect to login)
-					console.error('Unauthorized access');
+					if (typeof window !== 'undefined') {
+						localStorage.removeItem('token');
+						window.location.href = '/';
+					}
 				} else if (apiError.status === 403) {
 					console.error('Forbidden');
 				} else if (apiError.status === 404) {

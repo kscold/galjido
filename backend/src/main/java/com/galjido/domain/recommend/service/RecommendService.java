@@ -1,7 +1,6 @@
 package com.galjido.domain.recommend.service;
 
 import java.io.IOException;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -55,9 +54,9 @@ public class RecommendService {
 				.filter(place -> !visitedPlaces.contains(place.get("placeName"))).toList();
 
 		// 5. OpenAI로 최종 추천 생성 (취향 프로필 포함)
-		String aiResponse = openAiService.generateRecommendation(tasteProfileJson, visitedPlaces,
-				filteredCandidates, request.companion(), request.mood(), request.budgetMax(), getCurrentWeather(),
-				getCurrentTimeOfDay());
+		String aiResponse = openAiService.generateRecommendation(tasteProfileJson, visitedPlaces, filteredCandidates,
+				request.companion(), request.mood(), request.budgetMax(),
+				getCurrentWeather(request.latitude(), request.longitude()), getCurrentTimeOfDay());
 
 		// 6. AI 응답 파싱 (카카오맵 후보와 매칭)
 		return parseAiRecommendation(aiResponse, filteredCandidates, request.latitude(), request.longitude());
@@ -81,7 +80,8 @@ public class RecommendService {
 
 		// AI 추천 (그룹은 통합 취향 프로필 없음)
 		String aiResponse = openAiService.generateRecommendation("그룹 추천 (여러 사용자의 교집합)", allVisitedPlaces,
-				filteredCandidates, "친구들", null, request.budgetMax(), getCurrentWeather(), getCurrentTimeOfDay());
+				filteredCandidates, "친구들", null, request.budgetMax(),
+				getCurrentWeather(request.latitude(), request.longitude()), getCurrentTimeOfDay());
 
 		return parseAiRecommendation(aiResponse, filteredCandidates, request.latitude(), request.longitude());
 	}
@@ -97,7 +97,8 @@ public class RecommendService {
 
 		// 방문 기록 없이 바로 AI 추천
 		String aiResponse = openAiService.generateRecommendation("게스트 사용자 (취향 미파악)", List.of(), candidates,
-				request.companion(), request.mood(), request.budgetMax(), getCurrentWeather(), getCurrentTimeOfDay());
+				request.companion(), request.mood(), request.budgetMax(),
+				getCurrentWeather(request.latitude(), request.longitude()), getCurrentTimeOfDay());
 
 		return parseAiRecommendation(aiResponse, candidates, request.latitude(), request.longitude());
 	}
@@ -117,8 +118,7 @@ public class RecommendService {
 			}
 
 			// 분위기 선호도
-			if (tasteProfile.getAtmospherePreferences() != null
-					&& !tasteProfile.getAtmospherePreferences().isEmpty()) {
+			if (tasteProfile.getAtmospherePreferences() != null && !tasteProfile.getAtmospherePreferences().isEmpty()) {
 				profileMap.put("atmospherePreferences", tasteProfile.getAtmospherePreferences());
 			}
 
@@ -167,8 +167,12 @@ public class RecommendService {
 			if (matchedCandidate != null) {
 				// 매칭된 후보에서 정보 추출
 				String address = (String) matchedCandidate.getOrDefault("address", "");
-				Double latitude = matchedCandidate.get("y") != null ? Double.parseDouble(matchedCandidate.get("y").toString()) : 0.0;
-				Double longitude = matchedCandidate.get("x") != null ? Double.parseDouble(matchedCandidate.get("x").toString()) : 0.0;
+				Double latitude = matchedCandidate.get("y") != null
+						? Double.parseDouble(matchedCandidate.get("y").toString())
+						: 0.0;
+				Double longitude = matchedCandidate.get("x") != null
+						? Double.parseDouble(matchedCandidate.get("x").toString())
+						: 0.0;
 				String category = (String) matchedCandidate.getOrDefault("category", "");
 
 				places.add(new RecommendDto.PlaceRecommendation(aiPlaceName, address, latitude, longitude, category,
@@ -184,9 +188,8 @@ public class RecommendService {
 		return new RecommendDto.RecommendResponse(places, courseDescription);
 	}
 
-	private String getCurrentWeather() {
-		// WeatherService 사용 (위도/경도는 추천 요청 시 전달 가능하도록 개선 가능)
-		return weatherService.getCurrentWeather(37.5665, 126.978); // 기본값: 서울
+	private String getCurrentWeather(double latitude, double longitude) {
+		return weatherService.getCurrentWeather(latitude, longitude);
 	}
 
 	private String getCurrentTimeOfDay() {

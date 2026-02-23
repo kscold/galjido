@@ -31,8 +31,7 @@ public class ShareService {
 	 * 공유 카드 이미지 생성 (DALL-E)
 	 */
 	public String generateShareCard(Long userId) throws IOException {
-		User user = userRepository.findById(userId)
-			.orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다"));
+		User user = userRepository.findById(userId).orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다"));
 
 		List<Visit> visits = visitRepository.findByUserId(userId);
 
@@ -41,10 +40,7 @@ public class ShareService {
 		}
 
 		// 상위 5개 장소 추출
-		List<String> topPlaces = visits.stream()
-			.limit(5)
-			.map(Visit::getPlaceName)
-			.collect(Collectors.toList());
+		List<String> topPlaces = visits.stream().limit(5).map(Visit::getPlaceName).collect(Collectors.toList());
 
 		// DALL-E로 공유 카드 이미지 생성
 		return openAiService.generateShareCardImage(user.getName(), visits.size(), topPlaces);
